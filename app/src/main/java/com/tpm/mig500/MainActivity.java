@@ -15,7 +15,8 @@ import android.widget.TextView;
 import android.view.Gravity;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.view.ViewGroup;
+import android.content.Intent;
+import android.net.Uri;
 
 public class MainActivity extends Activity {
 
@@ -71,13 +72,30 @@ public class MainActivity extends Activity {
         teknisi.setText("TEKNISI");
         layout.addView(teknisi);
 
+        // ADMIN dibuka di Chrome
         admin.setOnClickListener(v -> {
-            bukaWeb(ADMIN_URL);
+            try {
+                Intent intent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(ADMIN_URL)
+                );
+                intent.setPackage("com.android.chrome");
+                startActivity(intent);
+            } catch (Exception e) {
+                try {
+                    Intent intent = new Intent(
+                        Intent.ACTION_VIEW,
+                        Uri.parse(ADMIN_URL)
+                    );
+                    startActivity(intent);
+                } catch (Exception ex) {
+                    ex.printStackTrace();
+                }
+            }
         });
 
-        teknisi.setOnClickListener(v -> {
-            bukaWeb(TEKNISI_URL);
-        });
+        // TEKNISI tetap di dalam aplikasi
+        teknisi.setOnClickListener(v -> bukaWeb(TEKNISI_URL));
 
         setContentView(layout);
     }
@@ -91,43 +109,20 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
 
         WebSettings setting = webView.getSettings();
-
         setting.setJavaScriptEnabled(true);
         setting.setDomStorageEnabled(true);
         setting.setDatabaseEnabled(true);
         setting.setUseWideViewPort(true);
         setting.setLoadWithOverviewMode(true);
-        setting.setSupportMultipleWindows(false);
-        setting.setJavaScriptCanOpenWindowsAutomatically(true);
 
         CookieManager cookie = CookieManager.getInstance();
         cookie.setAcceptCookie(true);
         cookie.setAcceptThirdPartyCookies(webView, true);
 
-        webView.setWebViewClient(new WebViewClient() {
-
-            @Override
-            public boolean shouldOverrideUrlLoading(
-                WebView view,
-                String url
-            ) {
-                // Biarkan navigasi HTTPS Apps Script
-                // dan halaman login berjalan di WebView.
-                if (url.startsWith("https://") ||
-                    url.startsWith("http://")) {
-                    return false;
-                }
-
-                return true;
-            }
-        });
-
+        webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
 
-        webView.setBackgroundColor(Color.WHITE);
-
         setContentView(webView);
-
         webView.loadUrl(alamat);
     }
 
@@ -141,7 +136,6 @@ public class MainActivity extends Activity {
                 webView.destroy();
                 webView = null;
             }
-
             tampilMenu();
         }
     }
