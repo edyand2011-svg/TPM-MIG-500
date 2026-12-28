@@ -1,4 +1,5 @@
 
+
 package com.tpm.mig500;
 
 import android.app.Activity;
@@ -7,14 +8,14 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
+import android.webkit.CookieManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.view.Gravity;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.content.Intent;
-import android.net.Uri;
+import android.view.ViewGroup;
 
 public class MainActivity extends Activity {
 
@@ -44,15 +45,23 @@ public class MainActivity extends Activity {
         judul.setText("TPM MIG 500");
         judul.setTextSize(28);
         judul.setTypeface(null, Typeface.BOLD);
-        judul.setTextColor(Color.BLACK);
+        judul.setTextColor(Color.rgb(23,54,93));
         judul.setGravity(Gravity.CENTER);
         layout.addView(judul);
 
         TextView sub = new TextView(this);
         sub.setText("Sistem Maintenance & Monitoring");
         sub.setTextSize(15);
+        sub.setTextColor(Color.DKGRAY);
         sub.setGravity(Gravity.CENTER);
         layout.addView(sub);
+
+        TextView pembuat = new TextView(this);
+        pembuat.setText("Create By Edy Maintenance");
+        pembuat.setTextSize(13);
+        pembuat.setTextColor(Color.GRAY);
+        pembuat.setGravity(Gravity.CENTER);
+        layout.addView(pembuat);
 
         Button admin = new Button(this);
         admin.setText("ADMIN");
@@ -62,42 +71,64 @@ public class MainActivity extends Activity {
         teknisi.setText("TEKNISI");
         layout.addView(teknisi);
 
-        // ADMIN dibuka melalui browser eksternal
         admin.setOnClickListener(v -> {
-            try {
-                Intent intent = new Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse(ADMIN_URL)
-                );
-                startActivity(intent);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            bukaWeb(ADMIN_URL);
         });
 
-        // TEKNISI tetap menggunakan WebView
-        teknisi.setOnClickListener(v -> bukaWeb(TEKNISI_URL));
+        teknisi.setOnClickListener(v -> {
+            bukaWeb(TEKNISI_URL);
+        });
 
         setContentView(layout);
     }
 
     private void bukaWeb(String alamat) {
 
+        if (webView != null) {
+            webView.destroy();
+        }
+
         webView = new WebView(this);
 
         WebSettings setting = webView.getSettings();
+
         setting.setJavaScriptEnabled(true);
         setting.setDomStorageEnabled(true);
         setting.setDatabaseEnabled(true);
         setting.setUseWideViewPort(true);
         setting.setLoadWithOverviewMode(true);
+        setting.setSupportMultipleWindows(false);
+        setting.setJavaScriptCanOpenWindowsAutomatically(true);
 
-        webView.setWebViewClient(new WebViewClient());
+        CookieManager cookie = CookieManager.getInstance();
+        cookie.setAcceptCookie(true);
+        cookie.setAcceptThirdPartyCookies(webView, true);
+
+        webView.setWebViewClient(new WebViewClient() {
+
+            @Override
+            public boolean shouldOverrideUrlLoading(
+                WebView view,
+                String url
+            ) {
+                // Biarkan navigasi HTTPS Apps Script
+                // dan halaman login berjalan di WebView.
+                if (url.startsWith("https://") ||
+                    url.startsWith("http://")) {
+                    return false;
+                }
+
+                return true;
+            }
+        });
+
         webView.setWebChromeClient(new WebChromeClient());
 
-        webView.loadUrl(alamat);
+        webView.setBackgroundColor(Color.WHITE);
 
         setContentView(webView);
+
+        webView.loadUrl(alamat);
     }
 
     @Override
@@ -106,8 +137,21 @@ public class MainActivity extends Activity {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
-            webView = null;
+            if (webView != null) {
+                webView.destroy();
+                webView = null;
+            }
+
             tampilMenu();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
     }
 }
