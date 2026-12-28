@@ -6,6 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17365D">
 
+<link rel="manifest" href="./manifest.json">
+
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TPM MIG 500">
+
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 <title>TPM MIG 500</title>
 
 <link rel="manifest" href="./manifest.json">
@@ -125,6 +135,14 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("TPM MIG 500 PWA aktif"))
+      .catch(err => console.error("PWA gagal:", err));
+  });
+}
+</script>
 </body>
 </html>
