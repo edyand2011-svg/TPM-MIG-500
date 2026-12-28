@@ -1,5 +1,4 @@
 
-
 package com.tpm.mig500;
 
 import android.app.Activity;
@@ -14,6 +13,8 @@ import android.widget.TextView;
 import android.view.Gravity;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.content.Intent;
+import android.net.Uri;
 
 public class MainActivity extends Activity {
 
@@ -45,7 +46,6 @@ public class MainActivity extends Activity {
         judul.setTypeface(null, Typeface.BOLD);
         judul.setTextColor(Color.BLACK);
         judul.setGravity(Gravity.CENTER);
-
         layout.addView(judul);
 
         TextView sub = new TextView(this);
@@ -62,7 +62,20 @@ public class MainActivity extends Activity {
         teknisi.setText("TEKNISI");
         layout.addView(teknisi);
 
-        admin.setOnClickListener(v -> bukaWeb(ADMIN_URL));
+        // ADMIN dibuka melalui browser eksternal
+        admin.setOnClickListener(v -> {
+            try {
+                Intent intent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(ADMIN_URL)
+                );
+                startActivity(intent);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+
+        // TEKNISI tetap menggunakan WebView
         teknisi.setOnClickListener(v -> bukaWeb(TEKNISI_URL));
 
         setContentView(layout);
