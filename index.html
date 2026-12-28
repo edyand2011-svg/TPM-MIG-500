@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17365D">
+
+<title>TPM MIG 500</title>
+
+<link rel="manifest" href="./manifest.json">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 24px;
+  background: #17365D;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0 auto 20px;
+}
+
+h1 {
+  color: #17365D;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 35px;
+}
+
+.menu {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  margin: 15px 0;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.admin {
+  background: #17365D;
+}
+
+.teknisi {
+  background: #15803d;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #64748b;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">TPM</div>
+
+  <h1>TPM MIG 500</h1>
+
+  <div class="subtitle">
+    Sistem Maintenance & Monitoring
+    500 Mesin Las MIG
+  </div>
+
+  <a class="menu admin"
+  href="https://script.google.com/macros/s/AKfycbzcBRojlFhlmrkmAKVYCIe0OJ6ziTwdG8jfCzJE347MNu7BJgAC4VlyKUcnzI5SeuQFdA/exec">
+  ADMIN
+  </a>
+
+  <a class="menu teknisi"
+  href="https://script.google.com/macros/s/AKfycbzXn3A-1IheLif3LuaRJP2aIfeZQYqGfuFL25SQmE7yP4Y9c56_lY7sARyNQcl06ZsByA/exec">
+  TEKNISI
+  </a>
+
+  <div class="footer">
+    TPM MIG 500 © 2026
+  </div>
+
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "./service-worker.js"
+    ).catch(error => {
+      console.log("Service Worker:", error);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
