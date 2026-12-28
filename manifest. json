@@ -1,15 +1,15 @@
 
 {
-  "id": "/",
-  "name": "TPM MIG 500",
-  "short_name": "TPM MIG",
-  "description": "Sistem Maintenance dan Monitoring 500 Mesin Las MIG",
+  "id": "./",
+  "name": "TPM MESIN LAS MIG 500",
+  "short_name": "TPM MIG 500",
+  "description": "Aplikasi TPM Maintenance dan Monitoring 500 Mesin Las MIG",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f1f5f9",
-  "theme_color": "#17365D",
+  "theme_color": "#15803d",
   "icons": [
     {
       "src": "icon-192.png",
